@@ -20,10 +20,10 @@ class PostController extends Controller
             ->paginate($request->input('per_page', 10))
             ->onEachSide(2)
             ->withQueryString();
-
+            
         return Inertia::render('menu-sidebar/post/index', [
             'posts' => $posts,
-        ]);
+        ])->flash('toast', ['type' => 'error', 'message' => 'Tes']);
     }
 
     /**
